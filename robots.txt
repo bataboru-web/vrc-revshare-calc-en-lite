@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bataboru-web.github.io/vrc-revshare-calc-en-lite/sitemap.xml

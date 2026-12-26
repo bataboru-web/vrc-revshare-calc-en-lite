@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free offline VRChat &amp; 3D Avatar Creator Team Revenue Share &amp; Gumroad/Payhip/Jinxxy/BOOTH Fee Calculator. Instantly split avatar sales across modelers, outfit artists, and Unity devs — zero login, 100% browser-local.">
+<title>VRChat &amp; 3D Avatar Team Revenue Share &amp; Gumroad/Payhip/BOOTH Fee Calculator (Free Offline Tool)</title>
+<style>
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --surface-sub: #F1F3F6;
+    --ink: #17212B; --ink-2: #43505E; --ink-3: #687584;
+    --border: #DCE1E7; --border-strong: #C2CAD4;
+    --teal: #0F6A5B; --teal-hover: #0B5246; --teal-soft: #E7F3F0; --teal-border: #B5DBD3;
+    --amber: #B45309; --amber-soft: #FEF4E6; --amber-border: #F2CE9E;
+    --radius: 10px;
+    --font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; overflow-x: hidden; }
+  .num { font-variant-numeric: tabular-nums; }
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .header-inner { max-width: 980px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 38px; height: 38px; border-radius: 9px; background: var(--teal); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand h1 { margin: 0; font-size: 16.5px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+  .main { max-width: 980px; margin: 0 auto; padding: 18px 20px 44px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 6px; font-size: 15.5px; }
+  .desc { margin: 0 0 14px; font-size: 12.5px; color: var(--ink-2); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13.5px; font-family: var(--font); }
+  .kpi { background: var(--surface-sub); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+  .kpi.ok { background: var(--teal-soft); border-color: var(--teal-border); }
+  .kpi.warn { background: var(--amber-soft); border-color: var(--amber-border); }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+  .kpi-val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+  .kpi.ok .kpi-val { color: var(--teal); }
+  .kpi.warn .kpi-val { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--surface-sub); color: var(--ink-2); }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  .upgrade { background: #FAFBFB; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 18px 20px; }
+  .cta { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 7px; font-size: 13px; margin-top: 8px; }
+  @media (max-width: 768px) { .grid-4, .grid-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="mark">3D</div>
+      <div>
+        <h1>VRChat &amp; 3D Avatar Team Revenue Share &amp; Store Fee Calculator</h1>
+        <p>Gumroad · Payhip · Jinxxy · BOOTH Comparison — 100% Offline Single-File Tool (No Login, Zero Tracking)</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="main">
+  <section class="card">
+    <h2>1. Storefront Fee Comparison (Per Sale &amp; Monthly Net)</h2>
+    <p class="desc">Compare how much you actually keep selling a 3D avatar or outfit on Gumroad Direct, Gumroad Discover, Payhip, Jinxxy, and BOOTH.</p>
+    <div class="grid-3">
+      <div class="field"><label for="price">Avatar / Asset Price (USD)</label><input type="number" id="price" value="45" min="1"></div>
+      <div class="field"><label for="qty">Monthly Units Sold</label><input type="number" id="qty" value="100" min="1"></div>
+      <div class="field"><label for="shared">Shared Team Costs (Ads/Assets USD)</label><input type="number" id="shared" value="150" min="0"></div>
+    </div>
+    <table>
+      <thead><tr><th>Platform &amp; Fee Structure</th><th class="num">Fee / Sale</th><th class="num">Net / Sale</th><th class="num">Monthly Net Pool</th></tr></thead>
+      <tbody id="platBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. Quick 4-Collaborator Revenue Share Split (Based on Gumroad Direct)</h2>
+    <div class="grid-3" id="kpis"></div>
+    <table>
+      <thead><tr><th>Role</th><th class="num">Share %</th><th class="num">Monthly Payout (USD)</th></tr></thead>
+      <tbody id="teamBody"></tbody>
+    </table>
+  </section>
+
+  <section class="upgrade">
+    <h2>Need Printable PDF Payout Statements, CSV Import &amp; Tax Expense Tracking?</h2>
+    <p class="desc">Upgrade to the <strong>Full Offline Kit ($14 one-time, no subscription)</strong>: import Gumroad/BOOTH CSVs locally, generate clean PDF payout statements for every collaborator, export QuickBooks/Xero/Wave CSVs, and track 3D hardware/software deductions.</p>
+    <a class="cta" href="https://creator-tax-kit.booth.pm/" target="_blank" rel="noopener noreferrer">View Creator Tools Lab Full Kits →</a>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const usd = (n) => '$' + (Number(n)||0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const team = [
+    { role: 'Lead Modeler / Base Mesh', pct: 50 },
+    { role: 'Outfit & Accessories Artist', pct: 25 },
+    { role: 'Texture & Icon Artist', pct: 15 },
+    { role: 'Unity / PhysBones / Toggles Dev', pct: 10 }
+  ];
+  function render() {
+    const p = Math.max(0, Number(document.getElementById('price').value) || 0);
+    const q = Math.max(0, Number(document.getElementById('qty').value) || 0);
+    const sc = Math.max(0, Number(document.getElementById('shared').value) || 0);
+    const rows = [
+      { name: 'Gumroad Direct (10% + $0.50 + ~2.9%+$0.30)', fee: p*0.10 + 0.50 + p*0.029 + 0.30 },
+      { name: 'Gumroad Discover (30% flat)', fee: p*0.30 },
+      { name: 'Payhip Free (5% + ~2.9%+$0.30)', fee: p*0.05 + p*0.029 + 0.30 },
+      { name: 'Jinxxy / Stripe Est. (5% + ~2.9%+$0.30)', fee: p*0.05 + p*0.029 + 0.30 },
+      { name: 'BOOTH (5.6% + ~$0.30 equiv.)', fee: p*0.056 + 0.30 }
+    ];
+    document.getElementById('platBody').innerHTML = rows.map(r => {
+      const net = Math.max(0, p - r.fee);
+      const pool = Math.max(0, net * q - sc);
+      return `<tr><td><strong>${r.name}</strong></td><td class="num">${usd(r.fee)}</td><td class="num">${usd(net)}</td><td class="num" style="color:var(--teal);font-weight:700;">${usd(pool)}</td></tr>`;
+    }).join('');
+    const gumPool = Math.max(0, (p - rows[0].fee) * q - sc);
+    document.getElementById('kpis').innerHTML = `
+      <div class="kpi"><div class="kpi-lbl">Gross Sales</div><div class="kpi-val num">${usd(p*q)}</div></div>
+      <div class="kpi warn"><div class="kpi-lbl">Gumroad Fees + Shared Costs</div><div class="kpi-val num">-${usd(rows[0].fee*q + sc)}</div></div>
+      <div class="kpi ok"><div class="kpi-lbl">Team Net Pool</div><div class="kpi-val num">${usd(gumPool)}</div></div>
+    `;
+    document.getElementById('teamBody').innerHTML = team.map((t, i) => `
+      <tr>
+        <td>${t.role}</td>
+        <td class="num"><input type="number" min="0" max="100" value="${t.pct}" data-i="${i}" style="width:62px;text-align:right;padding:4px;"> %</td>
+        <td class="num"><strong>${usd(gumPool * t.pct / 100)}</strong></td>
+      </tr>
+    `).join('');
+    document.querySelectorAll('[data-i]').forEach(el => el.addEventListener('input', () => {
+      team[Number(el.dataset.i)].pct = Number(el.value) || 0;
+      render();
+    }));
+  }
+  ['price','qty','shared'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  render();
+})();
+</script>
+</body>
+</html>
