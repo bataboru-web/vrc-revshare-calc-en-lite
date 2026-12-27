@@ -3,7 +3,7 @@
 Free, zero-login, 100% browser-local calculator for **VRChat 3D avatar creators, outfit modelers, texture artists, and collaboration teams** selling on **Gumroad, Payhip, Jinxxy, and BOOTH**.
 
 - **Live Web App (GitHub Pages)**: https://bataboru-web.github.io/vrc-revshare-calc-en-lite/
-- **Creator Tools Lab Store**: https://creator-tax-kit.booth.pm/
+- **Full Offline Edition on BOOTH (¥1,980 / ~$13 USD, PayPal/Card accepted)**: https://creator-tax-kit.booth.pm/items/9535368
 
 ## Features
 - Instant net payout comparison across Gumroad Direct (`10% + $0.50` + processing), Gumroad Discover (`30%`), Payhip (`5%`), Jinxxy, and BOOTH (`5.6% + ¥45`)
