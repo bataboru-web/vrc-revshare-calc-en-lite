@@ -10,4 +10,4 @@ Free, zero-login, 100% browser-local calculator for **VRChat 3D avatar creators,
 - 4-collaborator net profit revenue share split calculator after platform fees & shared ad/asset costs
 - 100% offline single HTML file — zero tracking, zero external requests
 
-*Disclaimer: Calculation aid only; not tax, legal, or accounting advice.*
+*Disclaimer: Calculation aid only; not tax, legal, or accounting advice. See [TERMS.md](./TERMS.md) for details.*
