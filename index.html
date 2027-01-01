@@ -77,8 +77,11 @@
   </section>
 
   <section class="card">
-    <h2>2. Quick 4-Collaborator Revenue Share Split (Based on Gumroad Direct)</h2>
-    <div class="grid-3" id="kpis"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h2 style="margin:0;">2. Quick 4-Collaborator Revenue Share Split (Based on Gumroad Direct)</h2>
+      <span id="splitBadge" style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border);">Split Total: 100% (OK)</span>
+    </div>
+    <div class="grid-3" id="kpis" style="margin-top:10px;"></div>
     <table>
       <thead><tr><th>Role</th><th class="num">Share %</th><th class="num">Monthly Payout (USD)</th></tr></thead>
       <tbody id="teamBody"></tbody>
@@ -123,17 +126,33 @@
       <div class="kpi warn"><div class="kpi-lbl">Gumroad Fees + Shared Costs</div><div class="kpi-val num">-${usd(rows[0].fee*q + sc)}</div></div>
       <div class="kpi ok"><div class="kpi-lbl">Team Net Pool</div><div class="kpi-val num">${usd(gumPool)}</div></div>
     `;
-    document.getElementById('teamBody').innerHTML = team.map((t, i) => `
-      <tr>
-        <td>${t.role}</td>
-        <td class="num"><input type="number" min="0" max="100" value="${t.pct}" data-i="${i}" style="width:62px;text-align:right;padding:4px;"> %</td>
-        <td class="num"><strong>${usd(gumPool * t.pct / 100)}</strong></td>
-      </tr>
-    `).join('');
-    document.querySelectorAll('[data-i]').forEach(el => el.addEventListener('input', () => {
-      team[Number(el.dataset.i)].pct = Number(el.value) || 0;
-      render();
-    }));
+    const sumPct = team.reduce((a, t) => a + (Number(t.pct) || 0), 0);
+    const badge = document.getElementById('splitBadge');
+    badge.textContent = `Split Total: ${sumPct}%` + (sumPct === 100 ? ' (OK)' : ' (Adjust to 100%)');
+    badge.style.background = sumPct === 100 ? 'var(--teal-soft)' : '#FDF2F2';
+    badge.style.color = sumPct === 100 ? 'var(--teal)' : '#B42318';
+    badge.style.borderColor = sumPct === 100 ? 'var(--teal-border)' : '#F2C1BD';
+
+    const tbody = document.getElementById('teamBody');
+    if (!tbody.dataset.built) {
+      tbody.innerHTML = team.map((t, i) => `
+        <tr>
+          <td>${t.role}</td>
+          <td class="num"><input type="number" min="0" max="100" value="${t.pct}" data-i="${i}" style="width:62px;text-align:right;padding:4px;"> %</td>
+          <td class="num"><strong id="tPay_${i}">${usd(gumPool * t.pct / 100)}</strong></td>
+        </tr>
+      `).join('');
+      tbody.dataset.built = '1';
+      tbody.querySelectorAll('[data-i]').forEach(el => el.addEventListener('input', () => {
+        team[Number(el.dataset.i)].pct = Number(el.value) || 0;
+        render();
+      }));
+    } else {
+      team.forEach((t, i) => {
+        const payEl = document.getElementById(`tPay_${i}`);
+        if (payEl) payEl.textContent = usd(gumPool * t.pct / 100);
+      });
+    }
   }
   ['price','qty','shared'].forEach(id => document.getElementById(id).addEventListener('input', render));
   render();
